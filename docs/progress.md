@@ -1,0 +1,240 @@
+# 项目进度 (Progress)
+
+> **文档版本**: v1.1.0
+> **最后更新**: 2026-04-29
+> **维护者**: PM Agent
+> **关联文档**: claude.md#八、implementation_plan.md
+
+---
+
+## 一、项目状态总览
+
+| 维度 | 状态 |
+|------|------|
+| **当前版本** | v0.1.0（文档阶段） |
+| **当前阶段** | Phase 0 — 文档与项目初始化 |
+| **整体进度** | 🟡 进行中 |
+| **当前阻塞** | 无 |
+
+---
+
+## 二、Phase 进度
+
+| Phase | 名称 | 状态 | 开始时间 | 预计完成 | 实际完成 |
+|-------|------|------|---------|---------|---------|
+| Phase 0 | 文档与项目初始化 | 🟡 进行中 | 2026-04-29 | 2026-04-29 | - |
+| Phase 1 | 项目骨架与基础桌面 | ⚪ 未开始 | - | 待评估 | - |
+| Phase 2 | 窗口管理器 / Dock / Finder | ⚪ 未开始 | - | 待评估 | - |
+| Phase 3 | Minecraft 游戏集成 | ⚪ 未开始 | - | 待评估 | - |
+| Phase 4 | 系统 Polish / 动效 / 测试 | ⚪ 未开始 | - | 待评估 | - |
+
+---
+
+## 三、已完成事项
+
+### ✅ TASK-001: 创建项目宪法
+
+- **状态**: 🟢 已完成
+- **执行 Agent**: Claude
+- **Worktree / 分支**: main（项目初始化阶段）
+- **完成时间**: 2026-04-29
+- **交付物**: `claude.md` (v1.1.0)
+- **说明**: 项目最高约束文档，包含 15 个章节、93 条可执行规则
+
+### ✅ TASK-002: 创建核心项目文档
+
+- **状态**: 🟢 已完成
+- **执行 Agent**: Claude
+- **Worktree / 分支**: main（项目初始化阶段）
+- **完成时间**: 2026-04-29
+- **交付物**:
+  - `docs/prd.md` — 产品需求文档
+  - `docs/app_flow.md` — 应用流程文档
+  - `docs/frontend_guideline.md` — 前端开发规范
+  - `docs/backend_structure.md` — 后端架构文档
+  - `docs/tech_stack.md` — 技术栈文档
+  - `docs/implementation_plan.md` — 实施计划
+  - `docs/progress.md` — 进度文档（本文件）
+- **关联文档**: claude.md#二、implementation_plan.md#二
+
+### ✅ TASK-003: 产品定位更新 + 版权约束 + README 创建
+
+- **状态**: 🟢 已完成
+- **执行 Agent**: Claude
+- **Worktree / 分支**: main（项目初始化阶段）
+- **开始时间**: 2026-04-29
+- **完成时间**: 2026-04-29
+- **关联文档**: claude.md#一、prd.md#〇、prd.md#八
+- **完成内容**:
+  - `claude.md` — 更新项目目标为"虚拟桌面模拟器"
+  - `docs/prd.md` (v1.1.0) — 新增产品定位声明、版权约束 (IP-1~IP-7)、通知中心 MVP、Dock 核心功能强化
+  - `docs/app_flow.md` (v1.1.0) — 更新为虚拟桌面语言，更新启动流程和用户路径图
+  - `docs/frontend_guideline.md` (v1.1.0) — 新增版权原创约束 (VIS-1~VIS-6)，更新图标来源策略
+  - `docs/backend_structure.md` (v1.1.0) — 强化虚拟文件系统"纯模拟"声明
+  - `docs/tech_stack.md` (v1.1.0) — 新增 Electron/Tauri 未来打包方案
+  - `docs/implementation_plan.md` (v1.1.0) — 更新为虚拟桌面语言，Phase 1 增加 Dock 基础和原创资源
+  - `README.md` — 新建，项目说明文档
+  - `docs/progress.md` (v1.1.0) — 记录本次任务
+- **变更摘要**:
+  - "复刻 macOS 系统" → "运行在单一页面/窗口中的 macOS 风格虚拟桌面模拟器"
+  - 明确不涉及真实 OS 内核、驱动、系统权限、真实文件系统
+  - 新增版权约束：所有视觉资源必须原创
+  - Dock 确认为 MVP 核心功能（底部固定、毛玻璃、鱼眼、运行指示器、最小化回到 Dock）
+  - 通知中心加入 MVP 范围
+  - 系统偏好设置增加 Dock 偏好
+  - 新增 Electron/Tauri 未来打包方案
+- **遗留问题**: 无
+- **风险**: 视觉还原度依赖原创设计质量，需要设计参考
+
+---
+
+## 四、未完成事项
+
+| 任务 | 状态 | 优先级 | 说明 |
+|------|------|--------|------|
+| 确认技术选型 (TS-1~TS-7) | ⏳ 待确认 | 🔴 高 | 阻塞 Phase 1 启动 |
+| 确认产品问题 (Q-1~Q-6, QB-1~QB-4) | ⏳ 待确认 | 🟠 中 | 影响具体实现方案 |
+| 初始化 Git 仓库 | ⚪ 未开始 | 🔴 高 | Phase 1 前置条件 |
+| 初始化 Vite + React 项目 | ⚪ 未开始 | 🔴 高 | Phase 1 第一步 |
+
+---
+
+## 五、待确认问题汇总
+
+### 产品层面 (来自 prd.md)
+
+| # | 问题 | 状态 | 影响阶段 |
+|---|------|------|---------|
+| Q-1 | Minecraft 渲染引擎选择：Three.js 还是自研？ | ⏳ | Phase 3 |
+| Q-2 | 是否需要支持移动端触控？ | ⏳ | 全程 |
+| Q-3 | 是否需要 Split View？ | ⏳ | Phase 2 |
+| Q-4 | 游戏存档用 localStorage 还是 IndexedDB？ | ⏳ | Phase 3 |
+| Q-5 | 文件系统是内存模拟还是 File System API？ | ⏳ | Phase 1 |
+| Q-6 | 是否需要深色模式？ | ⏳ | Phase 4 |
+
+### 技术层面 (来自 tech_stack.md)
+
+| # | 问题 | 推荐方案 | 状态 | 影响阶段 |
+|---|------|---------|------|---------|
+| TS-1 | 渲染引擎 | Three.js | ⏳ | Phase 3 |
+| TS-2 | React-Three 集成 | @react-three/fiber | ⏳ | Phase 3 |
+| TS-3 | IndexedDB 封装 | idb | ⏳ | Phase 3 |
+| TS-4 | 动画库 | CSS only | ⏳ | Phase 4 |
+| TS-5 | 字体方案 | System font | ⏳ | Phase 1 |
+| TS-6 | 图标方案 | SVG 手绘 | ⏳ | Phase 1 |
+| TS-7 | 路由库 | 不需要 | ⏳ | Phase 1 |
+
+### 后端层面 (来自 backend_structure.md)
+
+| # | 问题 | 状态 | 影响阶段 |
+|---|------|------|---------|
+| QB-1 | 游戏存档用 localStorage 还是 IndexedDB？ | ⏳ | Phase 3 |
+| QB-2 | 虚拟文件系统是否需要持久化？ | ⏳ | Phase 1 |
+| QB-3 | 是否需要 idb 库？ | ⏳ | Phase 3 |
+| QB-4 | 存储抽象层是否在 Phase 1 实现？ | ⏳ | Phase 1 |
+
+---
+
+## 六、当前文档状态
+
+| 文档 | 版本 | 状态 | 最后更新 |
+|------|------|------|---------|
+| claude.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/prd.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/app_flow.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/frontend_guideline.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/backend_structure.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/tech_stack.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/implementation_plan.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/progress.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| README.md | v1.0.0 | ✅ 完成 | 2026-04-29 |
+
+---
+
+## 七、当前代码状态
+
+| 维度 | 状态 |
+|------|------|
+| Git 仓库 | ⚪ 未初始化 |
+| 源代码 | ⚪ 无 |
+| 测试 | ⚪ 无 |
+| CI/CD | ⚪ 未配置 |
+| package.json | ⚪ 未创建 |
+
+---
+
+## 八、当前 Worktree / Branch 状态
+
+```
+当前：项目目录，尚未初始化 Git 仓库
+Worktree：无（Git 未初始化）
+Branch：无
+```
+
+---
+
+## 九、Agent 执行记录
+
+| 时间 | Agent | 任务 | 产出 | 状态 |
+|------|-------|------|------|------|
+| 2026-04-29 | Claude | 创建 claude.md | claude.md v1.0.0 | 🟢 完成 |
+| 2026-04-29 | Claude | 审查并补强 claude.md | claude.md v1.1.0 | 🟢 完成 |
+| 2026-04-29 | Claude | 创建核心项目文档 | 7 个文档 | 🟢 完成 |
+| 2026-04-29 | Claude | 产品定位更新 + 版权约束 + README | 8 个文档更新 + README 创建 | 🟢 完成 |
+
+---
+
+## 十、下一步建议
+
+### 10.1 进入 Phase 1 前的必要步骤
+
+1. **确认技术选型**：至少确认 TS-1（渲染引擎）和 TS-7（路由库）
+2. **确认产品问题**：至少确认 Q-5（文件系统方案）和 QB-2（文件系统持久化）
+3. **初始化 Git 仓库**：`git init` + `.gitignore` + 首次提交所有文档
+4. **创建 README.md**
+
+### 10.2 Phase 1 第一个任务建议
+
+```
+建议第一个 worktree / branch: feat/project-setup
+建议第一个执行 Agent: Architect Agent
+建议任务: 初始化 Vite + React + TypeScript 项目，配置 Tailwind CSS、ESLint、Prettier、Vitest
+```
+
+### 10.3 Phase 1 建议任务顺序
+
+```
+1. feat/project-setup       → 项目初始化（Architect Agent）
+2. feat/zustand-stores      → Zustand store 骨架设计（Architect Agent）
+3. feat/virtual-fs          → 虚拟文件系统（System Agent）
+4. feat/desktop-wallpaper   → 壁纸组件（Frontend Agent）
+5. feat/menu-bar            → 菜单栏组件（Frontend Agent）
+6. feat/desktop-icons       → 桌面图标组件（Frontend Agent）
+```
+
+---
+
+## 十一、任务执行模板
+
+> 后续每次任务 MUST 按此模板在 progress.md 中记录。
+
+```markdown
+### ✅/🟡/🔴 TASK-XXX: 任务名称
+
+- **状态**: 🟢 已完成 / 🟡 进行中 / 🔴 阻塞
+- **执行 Agent**: xxx
+- **Worktree / 分支**: feat/xxx
+- **开始时间**: YYYY-MM-DD HH:mm
+- **预计完成**: YYYY-MM-DD
+- **实际完成**: YYYY-MM-DD（完成后填写）
+- **关联文档**: prd.md#x.x, implementation_plan.md#Phase x
+- **完成内容**: （完成后填写具体交付物和文件列表）
+- **遗留问题**: （如有）
+- **阻塞原因**: （如适用）
+```
+
+---
+
+> **文档版本**: v1.0.0
+> **最后更新**: 2026-04-29
+> **下次更新**: Phase 1 第一个任务完成后
