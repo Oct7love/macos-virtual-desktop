@@ -11,8 +11,8 @@
 
 | 维度 | 状态 |
 |------|------|
-| **当前版本** | v0.1.0（文档阶段） |
-| **当前阶段** | Phase 0 — 文档与项目初始化 |
+| **当前版本** | v0.2.0（项目骨架已初始化） |
+| **当前阶段** | Phase 1 — 项目骨架与虚拟桌面基础（进行中） |
 | **整体进度** | 🟡 进行中 |
 | **当前阻塞** | 无 |
 
@@ -22,9 +22,9 @@
 
 | Phase | 名称 | 状态 | 开始时间 | 预计完成 | 实际完成 |
 |-------|------|------|---------|---------|---------|
-| Phase 0 | 文档与项目初始化 | 🟡 进行中 | 2026-04-29 | 2026-04-29 | - |
-| Phase 1 | 项目骨架与基础桌面 | ⚪ 未开始 | - | 待评估 | - |
-| Phase 2 | 窗口管理器 / Dock / Finder | ⚪ 未开始 | - | 待评估 | - |
+| Phase 0 | 文档与项目初始化 | 🟢 已完成 | 2026-04-29 | 2026-04-29 | 2026-04-29 |
+| Phase 1 | 项目骨架与虚拟桌面基础 | 🟡 进行中 | 2026-04-30 | 待评估 | - |
+| Phase 2 | 虚拟窗口管理器 / Dock / Finder | ⚪ 未开始 | - | 待评估 | - |
 | Phase 3 | Minecraft 游戏集成 | ⚪ 未开始 | - | 待评估 | - |
 | Phase 4 | 系统 Polish / 动效 / 测试 | ⚪ 未开始 | - | 待评估 | - |
 
@@ -86,16 +86,50 @@
 - **遗留问题**: 无
 - **风险**: 视觉还原度依赖原创设计质量，需要设计参考
 
+### ✅ TASK-004: GitHub 接入 + 项目骨架初始化 (Phase 1)
+
+- **状态**: 🟢 已完成
+- **执行 Agent**: Claude
+- **Worktree / 分支**: feat/project-setup → 已合并回 main
+- **开始时间**: 2026-04-30 00:31
+- **实际完成**: 2026-04-30 00:44
+- **关联文档**: implementation_plan.md#Phase 1、claude.md#五
+- **完成内容**:
+  - Git 仓库初始化 + GitHub remote 接入
+  - main 分支文档基线提交并推送（10 个文件）
+  - feat/project-setup worktree 创建
+  - Vite 8 + React 19 + TypeScript 6 项目初始化
+  - Tailwind CSS 3 + PostCSS + Autoprefixer 配置
+  - Zustand 状态管理引入
+  - Vitest + React Testing Library 测试框架配置
+  - ESLint + Prettier 代码质量工具配置
+  - 项目目录结构创建（src/system, src/game, src/shared, src/integration）
+  - 路径别名配置（@, @system, @game, @shared, @integration）
+  - CSS Variables 设计令牌（macOS 风格）
+  - 占位组件：Desktop, MenuBar, Dock
+  - AppRegistry 集成层（含 5 个单元测试，全部通过）
+  - Shared types：WindowState, AppRegistration, SystemServices
+  - Build 验证通过（tsc + vite build）
+  - feat/project-setup 分支已推送并合并回 main
+- **验证结果**:
+  - ✅ `pnpm build` 通过
+  - ✅ `pnpm test` 5/5 通过
+  - ✅ 分支已推送到 GitHub
+- **遗留问题**: 无
+- **下一步**: feat/desktop-wallpaper（壁纸组件）或 feat/menu-bar（菜单栏组件）
+
 ---
 
 ## 四、未完成事项
 
 | 任务 | 状态 | 优先级 | 说明 |
 |------|------|--------|------|
-| 确认技术选型 (TS-1~TS-7) | ⏳ 待确认 | 🔴 高 | 阻塞 Phase 1 启动 |
-| 确认产品问题 (Q-1~Q-6, QB-1~QB-4) | ⏳ 待确认 | 🟠 中 | 影响具体实现方案 |
-| 初始化 Git 仓库 | ⚪ 未开始 | 🔴 高 | Phase 1 前置条件 |
-| 初始化 Vite + React 项目 | ⚪ 未开始 | 🔴 高 | Phase 1 第一步 |
+| 确认技术选型 (TS-1~TS-7) | ⏳ 待确认 | 🟠 中 | 已选默认方案，可在开发中调整 |
+| 确认产品问题 (Q-1~Q-6, QB-1~QB-4) | ⏳ 待确认 | 🟡 低 | 不阻塞 Phase 1 |
+| 壁纸组件开发 | ⚪ 未开始 | 🔴 高 | Phase 1 核心交付物 |
+| 菜单栏组件开发 | ⚪ 未开始 | 🔴 高 | Phase 1 核心交付物 |
+| 桌面图标组件开发 | ⚪ 未开始 | 🔴 高 | Phase 1 核心交付物 |
+| Dock 鱼眼效果开发 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
 
 ---
 
@@ -155,20 +189,29 @@
 
 | 维度 | 状态 |
 |------|------|
-| Git 仓库 | ⚪ 未初始化 |
-| 源代码 | ⚪ 无 |
-| 测试 | ⚪ 无 |
+| Git 仓库 | ✅ 已初始化，已接入 GitHub |
+| 远程仓库 | https://github.com/Oct7love/macos-virtual-desktop |
+| 源代码 | ✅ Vite + React + TS 骨架（22 个文件） |
+| 测试 | ✅ AppRegistry 测试（5/5 通过） |
+| Build | ✅ tsc + vite build 通过 |
 | CI/CD | ⚪ 未配置 |
-| package.json | ⚪ 未创建 |
+| package.json | ✅ 已创建 |
 
 ---
 
 ## 八、当前 Worktree / Branch 状态
 
 ```
-当前：项目目录，尚未初始化 Git 仓库
-Worktree：无（Git 未初始化）
-Branch：无
+主仓库: /Users/mac/Desktop/Code/Claude code vibe coding/macos
+  └── main (已合并 feat/project-setup)
+
+Worktree:
+  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-project-setup
+    └── feat/project-setup (已推送，可删除)
+
+远程分支:
+  origin/main
+  origin/feat/project-setup
 ```
 
 ---
@@ -181,6 +224,7 @@ Branch：无
 | 2026-04-29 | Claude | 审查并补强 claude.md | claude.md v1.1.0 | 🟢 完成 |
 | 2026-04-29 | Claude | 创建核心项目文档 | 7 个文档 | 🟢 完成 |
 | 2026-04-29 | Claude | 产品定位更新 + 版权约束 + README | 8 个文档更新 + README 创建 | 🟢 完成 |
+| 2026-04-30 | Claude | GitHub 接入 + 项目骨架初始化 | Git + Vite + 22 文件 | 🟢 完成 |
 
 ---
 
