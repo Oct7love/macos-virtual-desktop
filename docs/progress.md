@@ -118,18 +118,51 @@
 - **遗留问题**: 无
 - **下一步**: feat/desktop-wallpaper（壁纸组件）或 feat/menu-bar（菜单栏组件）
 
+### 🟡 TASK-005: Phase 1 Shell Layout 基础桌面壳层
+
+- **状态**: 🟡 待用户确认合并
+- **执行 Agent**: Frontend Agent
+- **Worktree / 分支**: ../macos-feat-shell-layout / feat/shell-layout
+- **开始时间**: 2026-04-30 00:50
+- **实际完成**: 2026-04-30 01:16
+- **关联文档**: implementation_plan.md#Phase 1、frontend_guideline.md、prd.md#5.1
+- **完成内容**:
+  - MenuBar：固定顶部、毛玻璃背景、原创 SVG Logo、实时更新时钟、菜单项、状态图标（Wi-Fi/Battery/Search）
+  - Desktop：原创渐变壁纸（深蓝/紫色）、径向光效、桌面图标网格（Macintosh HD/Documents/Downloads）、Phase 1 指示器
+  - Dock：底部居中、毛玻璃背景、鱼眼放大效果（1.45x）、运行指示器（Finder）、分隔线、Tooltip、弹跳动画
+  - App.tsx：shell-container 层级布局
+  - CSS 动画：fadeIn、dockBounce、subtlePulse
+  - ESLint 配置（eslint.config.js）
+  - Shell 测试：19/19 通过（Desktop 3 + MenuBar 5 + Dock 4 + App 2 + AppRegistry 5）
+- **验证结果**:
+  - ✅ `pnpm build` 通过
+  - ✅ `pnpm test` 19/19 通过
+  - ✅ `pnpm lint` 通过（0 errors）
+  - ✅ 分支已推送到 GitHub
+  - ❌ 未合并回 main（等待用户确认）
+- **修改文件**:
+  - `src/App.tsx` — shell-container 布局
+  - `src/index.css` — CSS 变量 + 动画 + 布局
+  - `src/system/desktop/Desktop.tsx` — 壁纸 + 图标 + Phase 指示器
+  - `src/system/dock/Dock.tsx` — 鱼眼 + 运行指示器 + 弹跳
+  - `src/system/menu-bar/MenuBar.tsx` — 实时钟 + SVG 图标
+  - `src/system/shell.test.tsx` — 新增（19 个测试）
+  - `eslint.config.js` — 新增
+- **遗留问题**: 无
+- **下一步**: 用户确认合并后 → feat/window-manager（虚拟窗口管理器）
+
 ---
 
 ## 四、未完成事项
 
 | 任务 | 状态 | 优先级 | 说明 |
 |------|------|--------|------|
+| TASK-005 合并回 main | 🟡 等待用户确认 | 🔴 高 | feat/shell-layout 已推送，待确认 |
 | 确认技术选型 (TS-1~TS-7) | ⏳ 待确认 | 🟠 中 | 已选默认方案，可在开发中调整 |
 | 确认产品问题 (Q-1~Q-6, QB-1~QB-4) | ⏳ 待确认 | 🟡 低 | 不阻塞 Phase 1 |
-| 壁纸组件开发 | ⚪ 未开始 | 🔴 高 | Phase 1 核心交付物 |
-| 菜单栏组件开发 | ⚪ 未开始 | 🔴 高 | Phase 1 核心交付物 |
-| 桌面图标组件开发 | ⚪ 未开始 | 🔴 高 | Phase 1 核心交付物 |
-| Dock 鱼眼效果开发 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
+| 虚拟窗口管理器开发 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
+| Finder 虚拟文件浏览 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
+| Minecraft App 集成 | ⚪ 未开始 | 🟠 中 | Phase 3 |
 
 ---
 
@@ -241,6 +274,7 @@ Worktree:
 | 2026-04-29 | Claude | 创建核心项目文档 | 7 个文档 | 🟢 完成 |
 | 2026-04-29 | Claude | 产品定位更新 + 版权约束 + README | 8 个文档更新 + README 创建 | 🟢 完成 |
 | 2026-04-30 | Claude | GitHub 接入 + 项目骨架初始化 | Git + Vite + 22 文件 | 🟢 完成 |
+| 2026-04-30 | Frontend Agent | Phase 1 Shell Layout | 7 文件修改/新增 | 🟡 待合并 |
 
 ---
 
