@@ -1,8 +1,9 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { describe, it, expect, beforeEach } from 'vitest'
+import { render, screen, act } from '@testing-library/react'
 import { Desktop } from './desktop/Desktop'
 import { MenuBar } from './menu-bar/MenuBar'
 import { Dock } from './dock/Dock'
+import { useWindowStore } from '@system/window-manager/useWindowStore'
 import App from '../App'
 
 describe('Shell Layout', () => {
@@ -72,6 +73,10 @@ describe('Shell Layout', () => {
   })
 
   describe('Dock', () => {
+    beforeEach(() => {
+      useWindowStore.setState({ windows: [], activeWindowId: null })
+    })
+
     it('should render dock', () => {
       render(<Dock />)
       expect(screen.getByTestId('dock')).toBeInTheDocument()
@@ -92,9 +97,19 @@ describe('Shell Layout', () => {
       expect(screen.getByTestId('dock-separator')).toBeInTheDocument()
     })
 
-    it('should show running indicator for Finder', () => {
+    it('should show running indicator when app has open window', () => {
+      // Create a Finder window in the store
+      act(() => {
+        useWindowStore.getState().createWindow({ appId: 'finder', title: 'Finder' })
+      })
+
       render(<Dock />)
       expect(screen.getByTestId('dock-running-finder')).toBeInTheDocument()
+    })
+
+    it('should not show running indicator when no windows open', () => {
+      render(<Dock />)
+      expect(screen.queryByTestId('dock-running-finder')).not.toBeInTheDocument()
     })
   })
 })
