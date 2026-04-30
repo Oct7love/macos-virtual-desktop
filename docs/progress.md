@@ -118,13 +118,15 @@
 - **遗留问题**: 无
 - **下一步**: feat/desktop-wallpaper（壁纸组件）或 feat/menu-bar（菜单栏组件）
 
-### 🟡 TASK-005: Phase 1 Shell Layout 基础桌面壳层
+### ✅ TASK-005: Phase 1 Shell Layout 基础桌面壳层
 
-- **状态**: 🟡 待用户确认合并
+- **状态**: 🟢 已完成（已合并）
 - **执行 Agent**: Frontend Agent
 - **Worktree / 分支**: ../macos-feat-shell-layout / feat/shell-layout
 - **开始时间**: 2026-04-30 00:50
 - **实际完成**: 2026-04-30 01:16
+- **合并时间**: 2026-04-30 01:20（用户确认后执行）
+- **合并 commit**: 9f0428e
 - **关联文档**: implementation_plan.md#Phase 1、frontend_guideline.md、prd.md#5.1
 - **完成内容**:
   - MenuBar：固定顶部、毛玻璃背景、原创 SVG Logo、实时更新时钟、菜单项、状态图标（Wi-Fi/Battery/Search）
@@ -139,7 +141,10 @@
   - ✅ `pnpm test` 19/19 通过
   - ✅ `pnpm lint` 通过（0 errors）
   - ✅ 分支已推送到 GitHub
-  - ❌ 未合并回 main（等待用户确认）
+  - ✅ 已合并到 main (9f0428e)
+  - ✅ worktree 已清理
+  - ✅ 本地 feat/shell-layout 分支已删除
+  - ℹ️ 远程 origin/feat/shell-layout 分支保留
 - **修改文件**:
   - `src/App.tsx` — shell-container 布局
   - `src/index.css` — CSS 变量 + 动画 + 布局
@@ -149,7 +154,7 @@
   - `src/system/shell.test.tsx` — 新增（19 个测试）
   - `eslint.config.js` — 新增
 - **遗留问题**: 无
-- **下一步**: 用户确认合并后 → feat/window-manager（虚拟窗口管理器）
+- **下一步**: feat/window-manager（虚拟窗口管理器，Phase 2）
 
 ---
 
@@ -157,11 +162,9 @@
 
 | 任务 | 状态 | 优先级 | 说明 |
 |------|------|--------|------|
-| TASK-005 合并回 main | 🟡 等待用户确认 | 🔴 高 | feat/shell-layout 已推送，待确认 |
-| 确认技术选型 (TS-1~TS-7) | ⏳ 待确认 | 🟠 中 | 已选默认方案，可在开发中调整 |
-| 确认产品问题 (Q-1~Q-6, QB-1~QB-4) | ⏳ 待确认 | 🟡 低 | 不阻塞 Phase 1 |
 | 虚拟窗口管理器开发 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
 | Finder 虚拟文件浏览 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
+| 系统 App（计算器/备忘录/终端） | ⚪ 未开始 | 🟠 中 | Phase 2 |
 | Minecraft App 集成 | ⚪ 未开始 | 🟠 中 | Phase 3 |
 
 ---
@@ -274,7 +277,7 @@ Worktree:
 | 2026-04-29 | Claude | 创建核心项目文档 | 7 个文档 | 🟢 完成 |
 | 2026-04-29 | Claude | 产品定位更新 + 版权约束 + README | 8 个文档更新 + README 创建 | 🟢 完成 |
 | 2026-04-30 | Claude | GitHub 接入 + 项目骨架初始化 | Git + Vite + 22 文件 | 🟢 完成 |
-| 2026-04-30 | Frontend Agent | Phase 1 Shell Layout | 7 文件修改/新增 | 🟡 待合并 |
+| 2026-04-30 | Frontend Agent | Phase 1 Shell Layout | 7 文件修改/新增 | 🟢 已合并 (9f0428e) |
 
 ---
 
