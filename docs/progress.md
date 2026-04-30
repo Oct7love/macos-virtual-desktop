@@ -1,6 +1,6 @@
 # 项目进度 (Progress)
 
-> **文档版本**: v1.4.0
+> **文档版本**: v1.5.0
 > **最后更新**: 2026-04-30
 > **维护者**: PM Agent
 > **关联文档**: claude.md#八、implementation_plan.md
@@ -203,6 +203,36 @@
 - **遗留问题**: 无
 - **下一步**: 用户确认合并后，继续 Phase 2 其余任务（Finder、系统 App）
 
+### ✅ TASK-007: Finder Demo 窗口
+
+- **状态**: 🟢 已完成（待用户确认合并）
+- **执行 Agent**: Frontend Agent
+- **Worktree / 分支**: ../macos-feat-finder-demo / feat/finder-demo
+- **开始时间**: 2026-04-30 23:00
+- **实际完成**: 2026-04-30 23:10
+- **合并 commit**: 待用户确认
+- **关联文档**: implementation_plan.md#Phase 2、frontend_guideline.md#四
+- **完成内容**:
+  - **FinderContent.tsx**：Finder 主体布局 — 侧边栏（Favorites + Tags）、工具栏（导航箭头、面包屑、图标/列表切换）、文件网格、状态栏
+  - **FinderMenuBar.tsx**：窗口内菜单栏，File/Edit/View/Go/Help 下拉菜单，含快捷键标注，hover 切换菜单
+  - **FolderIcon.tsx**：可点击文件夹图标（64px，选中高亮，toggle 选择）
+  - **WindowManager 更新**：注册表模式 — `appId` → 内容组件映射，`finder` 渲染 FinderContent
+  - **测试**：82/82 通过（新增 30 个 Finder 测试 + 原有 52 个）
+- **验证结果**:
+  - ✅ `pnpm build` 通过
+  - ✅ `pnpm test` 82/82 通过
+  - ✅ `pnpm lint` 通过（0 errors）
+  - ✅ 分支已推送到 GitHub (feat/finder-demo)
+  - ⏳ 待用户确认合并到 main
+- **修改文件（5 个）**:
+  - 新增：`src/system/finder/FinderContent.tsx` — Finder 主体
+  - 新增：`src/system/finder/FinderMenuBar.tsx` — 窗口菜单栏
+  - 新增：`src/system/finder/FolderIcon.tsx` — 文件夹图标组件
+  - 新增：`src/system/finder/finder.test.tsx` — 30 个测试
+  - 修改：`src/system/window-manager/WindowManager.tsx` — 注册表模式
+- **遗留问题**: 无
+- **下一步**: 用户确认合并后，继续系统 App（计算器/备忘录/终端）
+
 ---
 
 ## 四、未完成事项
@@ -210,7 +240,7 @@
 | 任务 | 状态 | 优先级 | 说明 |
 |------|------|--------|------|
 | 虚拟窗口管理器开发 | 🟢 已完成 | 🔴 高 | Phase 2 核心交付物（已合并 bcda8f9） |
-| Finder 虚拟文件浏览 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
+| Finder 虚拟文件浏览 | 🟢 已完成 | 🔴 高 | Phase 2 核心交付物（待合并） |
 | 系统 App（计算器/备忘录/终端） | ⚪ 未开始 | 🟠 中 | Phase 2 |
 | Minecraft App 集成 | ⚪ 未开始 | 🟠 中 | Phase 3 |
 
@@ -263,7 +293,7 @@
 | docs/backend_structure.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
 | docs/tech_stack.md | v1.2.0 | ✅ 完成 | 2026-04-30 |
 | docs/implementation_plan.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
-| docs/progress.md | v1.4.0 | ✅ 完成 | 2026-04-30 |
+| docs/progress.md | v1.5.0 | ✅ 完成 | 2026-04-30 |
 | README.md | v1.0.0 | ✅ 完成 | 2026-04-29 |
 
 ---
@@ -290,8 +320,8 @@
 |------|------|
 | Git 仓库 | ✅ 已初始化，已接入 GitHub |
 | 远程仓库 | https://github.com/Oct7love/macos-virtual-desktop |
-| 源代码 | ✅ Vite + React + TS + Window Manager（33+ 个文件） |
-| 测试 | ✅ 52/52 通过（AppRegistry 5 + Shell 15 + Window Manager 32） |
+| 源代码 | ✅ Vite + React + TS + Window Manager + Finder（38+ 个文件） |
+| 测试 | ✅ 82/82 通过（AppRegistry 5 + Shell 15 + Window Manager 32 + Finder 30） |
 | Build | ✅ tsc + vite build 通过 |
 | Lint | ✅ eslint 通过（0 errors） |
 | CI/CD | ⚪ 未配置 |
@@ -304,10 +334,11 @@
 ```
 主仓库: /Users/mac/Desktop/Code/Claude code vibe coding/macos
   └── main (已合并 feat/project-setup, feat/shell-layout, feat/window-manager)
-  └── 最新 commit: bcda8f9
+  └── 最新 commit: 67ebed9
 
 Worktree:
-  （无活跃 worktree — 仅 main 仓库）
+  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-finder-demo
+    └── feat/finder-demo (已推送，待用户确认合并)
 
 本地分支:
   main (当前)
@@ -318,6 +349,7 @@ Worktree:
   origin/feat/project-setup
   origin/feat/shell-layout
   origin/feat/window-manager
+  origin/feat/finder-demo
 ```
 
 ---
@@ -333,6 +365,7 @@ Worktree:
 | 2026-04-30 | Claude | GitHub 接入 + 项目骨架初始化 | Git + Vite + 22 文件 | 🟢 完成 |
 | 2026-04-30 | Frontend Agent | Phase 1 Shell Layout | 7 文件修改/新增 | 🟢 已合并 (9f0428e) |
 | 2026-04-30 | Frontend Agent | Phase 2 Window Manager | 11 文件新增/修改，52 测试通过 | 🟢 已合并 (bcda8f9) |
+| 2026-04-30 | Frontend Agent | Finder Demo | 5 文件新增/修改，82 测试通过 | 🟢 已完成 (4bb1bc7) |
 
 ---
 
