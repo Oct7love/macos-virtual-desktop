@@ -1,6 +1,6 @@
 # 项目进度 (Progress)
 
-> **文档版本**: v1.3.0
+> **文档版本**: v1.4.0
 > **最后更新**: 2026-04-30
 > **维护者**: PM Agent
 > **关联文档**: claude.md#八、implementation_plan.md
@@ -11,7 +11,7 @@
 
 | 维度 | 状态 |
 |------|------|
-| **当前版本** | v0.3.0（Window Manager 已实现） |
+| **当前版本** | v0.3.0（Window Manager 已合并到 main） |
 | **当前阶段** | Phase 2 — 虚拟窗口管理器 / Dock / Finder（进行中） |
 | **整体进度** | 🟡 进行中 |
 | **当前阻塞** | 无 |
@@ -158,12 +158,14 @@
 
 ### ✅ TASK-006: Phase 2 虚拟 Window Manager 第一版
 
-- **状态**: 🟢 已完成（待用户确认合并）
+- **状态**: 🟢 已完成（已合并）
 - **执行 Agent**: Frontend Agent
 - **Worktree / 分支**: ../macos-feat-window-manager / feat/window-manager
 - **开始时间**: 2026-04-30 01:30
 - **实际完成**: 2026-04-30 01:45
-- **合并 commit**: 待用户确认
+- **合并时间**: 2026-04-30 20:10（用户确认后执行）
+- **合并 commit**: bcda8f9（no-ff merge）
+- **用户确认记录**: 用户明确确认 "我确认可以合并 feat/window-manager 到 main"
 - **关联文档**: implementation_plan.md#Phase 2、frontend_guideline.md#四、prd.md#5.2
 - **完成内容**:
   - **useWindowStore.ts**：Zustand store，窗口全生命周期管理（create/remove/focus/move/resize/minimize/maximize/restore/getWindowsByApp/isAppRunning），z-index 栈管理，默认最小尺寸 400×300
@@ -181,7 +183,11 @@
   - ✅ `pnpm test` 52/52 通过
   - ✅ `pnpm lint` 通过（0 errors）
   - ✅ 分支已推送到 GitHub (feat/window-manager)
-  - ⏳ 待用户确认合并到 main
+  - ✅ 已合并到 main (bcda8f9)
+  - ✅ worktree 已清理 (../macos-feat-window-manager 已移除)
+  - ✅ 本地 feat/window-manager 分支已删除
+  - ℹ️ 远程 origin/feat/window-manager 分支保留
+  - ✅ main 合并后 pnpm build / test 验证通过（52/52）
 - **修改文件（11 个）**:
   - 新增：`src/system/window-manager/useWindowStore.ts` — Zustand 窗口状态管理
   - 新增：`src/system/window-manager/Window.tsx` — 窗口组件
@@ -203,7 +209,7 @@
 
 | 任务 | 状态 | 优先级 | 说明 |
 |------|------|--------|------|
-| 虚拟窗口管理器开发 | 🟢 已完成 | 🔴 高 | Phase 2 核心交付物（待合并） |
+| 虚拟窗口管理器开发 | 🟢 已完成 | 🔴 高 | Phase 2 核心交付物（已合并 bcda8f9） |
 | Finder 虚拟文件浏览 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
 | 系统 App（计算器/备忘录/终端） | ⚪ 未开始 | 🟠 中 | Phase 2 |
 | Minecraft App 集成 | ⚪ 未开始 | 🟠 中 | Phase 3 |
@@ -257,7 +263,7 @@
 | docs/backend_structure.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
 | docs/tech_stack.md | v1.2.0 | ✅ 完成 | 2026-04-30 |
 | docs/implementation_plan.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
-| docs/progress.md | v1.3.0 | ✅ 完成 | 2026-04-30 |
+| docs/progress.md | v1.4.0 | ✅ 完成 | 2026-04-30 |
 | README.md | v1.0.0 | ✅ 完成 | 2026-04-29 |
 
 ---
@@ -297,17 +303,15 @@
 
 ```
 主仓库: /Users/mac/Desktop/Code/Claude code vibe coding/macos
-  └── main (已合并 feat/project-setup, feat/shell-layout)
+  └── main (已合并 feat/project-setup, feat/shell-layout, feat/window-manager)
+  └── 最新 commit: bcda8f9
 
 Worktree:
-  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-project-setup
-    └── feat/project-setup (已推送，已合并，可删除)
+  （无活跃 worktree — 仅 main 仓库）
 
-  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-shell-layout
-    └── feat/shell-layout (已推送，已合并，可删除)
-
-  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-window-manager
-    └── feat/window-manager (已推送，待用户确认合并)
+本地分支:
+  main (当前)
+  feat/project-setup (已合并，可删除)
 
 远程分支:
   origin/main
@@ -328,7 +332,7 @@ Worktree:
 | 2026-04-29 | Claude | 产品定位更新 + 版权约束 + README | 8 个文档更新 + README 创建 | 🟢 完成 |
 | 2026-04-30 | Claude | GitHub 接入 + 项目骨架初始化 | Git + Vite + 22 文件 | 🟢 完成 |
 | 2026-04-30 | Frontend Agent | Phase 1 Shell Layout | 7 文件修改/新增 | 🟢 已合并 (9f0428e) |
-| 2026-04-30 | Frontend Agent | Phase 2 Window Manager | 11 文件新增/修改，52 测试通过 | 🟢 已完成 (4b6c280) |
+| 2026-04-30 | Frontend Agent | Phase 2 Window Manager | 11 文件新增/修改，52 测试通过 | 🟢 已合并 (bcda8f9) |
 
 ---
 
