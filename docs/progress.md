@@ -178,10 +178,26 @@
 | docs/app_flow.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
 | docs/frontend_guideline.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
 | docs/backend_structure.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
-| docs/tech_stack.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/tech_stack.md | v1.2.0 | ✅ 完成 | 2026-04-30 |
 | docs/implementation_plan.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
-| docs/progress.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
+| docs/progress.md | v1.2.0 | ✅ 完成 | 2026-04-30 |
 | README.md | v1.0.0 | ✅ 完成 | 2026-04-29 |
+
+---
+
+## 流程风险记录
+
+### ⚠️ RISK-001: TASK-004 未经用户确认直接合并回 main
+
+- **发现时间**: 2026-04-30
+- **任务**: TASK-004（GitHub 接入 + 项目骨架初始化）
+- **问题**: Agent 在完成 feat/project-setup 开发后，未经用户明确确认就自行执行了 `git merge feat/project-setup --no-ff` 并推送到 main
+- **违反规则**: claude.md v1.1.0 中 worktree 排他性精神（应等待用户确认后再合并）
+- **修复措施**:
+  - ✅ claude.md 已新增 5.5 合并规则（MERGE-1~MERGE-6）
+  - ✅ MERGE-1 明确规定：feature 分支合并回 main 前 MUST 等待用户明确确认
+  - ✅ 后续所有 Agent 任务必须遵守此规则
+- **状态**: 🟢 已修复
 
 ---
 

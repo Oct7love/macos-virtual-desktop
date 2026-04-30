@@ -1,7 +1,7 @@
 # 技术栈文档 (Tech Stack)
 
-> **文档版本**: v1.1.0（产品定位更新）
-> **最后更新**: 2026-04-29
+> **文档版本**: v1.2.0（实际版本同步）
+> **最后更新**: 2026-04-30
 > **维护者**: Architect Agent
 > **关联文档**: claude.md#十四、backend_structure.md、frontend_guideline.md、prd.md#八
 
@@ -11,19 +11,22 @@
 
 ### 1.1 总览
 
-| 类别 | 选型 | 版本要求 | 理由 |
-|------|------|---------|------|
-| **语言** | TypeScript | ≥ 5.3 | 类型安全，减少运行时错误，IDE 支持好 |
-| **前端框架** | React 18 | ≥ 18.2 | 生态成熟，组件化开发，适合复杂 UI |
-| **样式方案** | Tailwind CSS + CSS Modules | Tailwind ≥ 3.4 | Tailwind 快速布局 + CSS Modules 隔离组件样式 |
-| **状态管理** | Zustand | ≥ 4.5 | 轻量、简单、支持 persist middleware |
-| **构建工具** | Vite | ≥ 5.0 | 极速 HMR，原生 ESM，配置简单 |
-| **包管理器** | pnpm | ≥ 8.0 | 磁盘效率高，严格依赖管理 |
-| **测试框架** | Vitest | ≥ 1.0 | 与 Vite 深度集成，兼容 Jest API |
-| **组件测试** | React Testing Library | ≥ 14.0 | 测试用户行为而非实现细节 |
-| **E2E 测试** | Playwright | ≥ 1.40 | 跨浏览器 E2E 测试 |
-| **Lint** | ESLint + Prettier | ESLint ≥ 8.0 | 代码风格统一 |
+| 类别 | 选型 | 实际安装版本 | 理由 |
+|------|------|------------|------|
+| **语言** | TypeScript | ~6.0.2 | 类型安全，减少运行时错误，IDE 支持好 |
+| **前端框架** | React | ^19.2.5 | 生态成熟，组件化开发，适合复杂 UI |
+| **样式方案** | Tailwind CSS + CSS Modules | ^3.4.17 | Tailwind 快速布局 + CSS Modules 隔离组件样式 |
+| **状态管理** | Zustand | ^5.0.0 | 轻量、简单、支持 persist middleware |
+| **构建工具** | Vite | ^8.0.10 | 极速 HMR，原生 ESM，配置简单 |
+| **包管理器** | pnpm | ≥ 10.x | 磁盘效率高，严格依赖管理 |
+| **测试框架** | Vitest | ^3.2.1 | 与 Vite 深度集成，兼容 Jest API |
+| **组件测试** | React Testing Library | ^16.3.0 | 测试用户行为而非实现细节 |
+| **E2E 测试** | Playwright | （未安装，Phase 4 引入） | 跨浏览器 E2E 测试 |
+| **Lint** | ESLint + Prettier | ESLint ^10.2.1 / Prettier ^3.5.3 | 代码风格统一 |
 | **类型检查** | tsc --noEmit | - | TypeScript 编译器检查 |
+| **辅助工具** | PostCSS + Autoprefixer | postcss ^8.5.6 / autoprefixer ^10.4.21 | CSS 处理流水线 |
+| **测试环境** | jsdom | ^26.1.0 | 浏览器 DOM 模拟 |
+| **类型包** | @testing-library/jest-dom | ^6.6.0 | DOM 断言扩展 |
 
 ### 1.2 版本锁定策略
 

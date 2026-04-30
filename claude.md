@@ -286,6 +286,19 @@ git worktree remove ../macos-feat-dock
            git worktree prune            # 清理失效的 worktree 引用
 ```
 
+### 5.5 合并规则（Merge Rules）
+
+> **🔴 强制规则：Agent MUST NOT 自行将 feature 分支合并回 main。合并操作必须等待用户明确确认。**
+
+```
+规则 MERGE-1: feature 分支合并回 main 前，MUST 等待用户明确确认（用户明确说"可以合并"或"合并回 main"）
+规则 MERGE-2: Agent 完成开发后，只负责提交并推送 feature 分支，然后等待用户指示
+规则 MERGE-3: Agent 在等待期间 MUST NOT 执行 git merge、git rebase 或任何将 feature 分支内容写入 main 的操作
+规则 MERGE-4: 如用户要求合并，Agent 执行合并前 MUST 先确认：分支已推送、测试通过、progress.md 已更新
+规则 MERGE-5: 合并完成后 MUST 立即推送 main 并清理 worktree（参见 WC-1~WC-5）
+规则 MERGE-6: 禁止使用 git push origin main 直接在 main 上提交代码（main 只接受 merge）
+```
+
 ---
 
 ## 六、代码修改规则 (Code Modification Rules)
