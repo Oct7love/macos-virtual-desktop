@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { useWindowStore } from '@system/window-manager/useWindowStore'
 
 /**
  * Dock — Bottom dock bar (macOS style, MVP core)
@@ -7,20 +8,21 @@ import { useState, useCallback } from 'react'
  *   - Fixed bottom center
  *   - Glass background (blur + translucent)
  *   - Fish-eye magnification on hover
- *   - Running indicator dot
+ *   - Running indicator dot (from window store)
  *   - Bounce animation on click
  *   - Separator before Trash
+ *   - Click to launch app (create window)
+ *   - Click running app to minimize/restore
  */
 
 interface DockItem {
   id: string
   name: string
   icon: string
-  isRunning?: boolean
 }
 
 const DOCK_ITEMS: DockItem[] = [
-  { id: 'finder',    name: 'Finder',    icon: '📁', isRunning: true },
+  { id: 'finder',    name: 'Finder',    icon: '📁' },
   { id: 'terminal',  name: 'Terminal',  icon: '💻' },
   { id: 'notes',     name: 'Notes',     icon: '📝' },
   { id: 'calculator',name: 'Calculator',icon: '🧮' },
@@ -33,10 +35,47 @@ export function Dock() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [bouncingId, setBouncingId] = useState<string | null>(null)
 
-  const handleClick = useCallback((id: string) => {
-    setBouncingId(id)
-    setTimeout(() => setBouncingId(null), 600)
-  }, [])
+  const createWindow = useWindowStore((s) => s.createWindow)
+  const minimizeWindow = useWindowStore((s) => s.minimizeWindow)
+  const restoreWindow = useWindowStore((s) => s.restoreWindow)
+  const focusWindow = useWindowStore((s) => s.focusWindow)
+  const windows = useWindowStore((s) => s.windows)
+
+  const handleClick = useCallback((item: DockItem) => {
+    if (item.id === 'trash') {
+      // Trash doesn't create windows (MVP)
+      setBouncingId(item.id)
+      setTimeout(() => setBouncingId(null), 600)
+      return
+    }
+
+    const appWindows = windows.filter((w) => w.appId === item.id)
+
+    if (appWindows.length === 0) {
+      // No windows for this app → create a new one
+      createWindow({
+        appId: item.id,
+        title: item.name,
+      })
+      setBouncingId(item.id)
+      setTimeout(() => setBouncingId(null), 600)
+    } else {
+      // App has windows
+      const allMinimized = appWindows.every((w) => w.isMinimized)
+      const topWindow = appWindows.sort((a, b) => b.zIndex - a.zIndex)[0]
+
+      if (allMinimized) {
+        // All minimized → restore the top one
+        restoreWindow(topWindow.id)
+      } else if (topWindow.isFocused) {
+        // Focused → minimize
+        minimizeWindow(topWindow.id)
+      } else {
+        // Not focused → bring to front
+        focusWindow(topWindow.id)
+      }
+    }
+  }, [windows, createWindow, minimizeWindow, restoreWindow, focusWindow])
 
   return (
     <div
@@ -53,16 +92,20 @@ export function Dock() {
       onMouseLeave={() => setHoveredId(null)}
     >
       {/* Main apps */}
-      {DOCK_ITEMS.map((item) => (
-        <DockIcon
-          key={item.id}
-          item={item}
-          hoveredId={hoveredId}
-          bouncingId={bouncingId}
-          onHover={setHoveredId}
-          onClick={handleClick}
-        />
-      ))}
+      {DOCK_ITEMS.map((item) => {
+        const isRunning = windows.some((w) => w.appId === item.id)
+        return (
+          <DockIcon
+            key={item.id}
+            item={item}
+            isRunning={isRunning}
+            hoveredId={hoveredId}
+            bouncingId={bouncingId}
+            onHover={setHoveredId}
+            onClick={handleClick}
+          />
+        )
+      })}
 
       {/* Separator */}
       <div
@@ -75,6 +118,7 @@ export function Dock() {
       {/* Trash */}
       <DockIcon
         item={TRASH_ITEM}
+        isRunning={false}
         hoveredId={hoveredId}
         bouncingId={bouncingId}
         onHover={setHoveredId}
@@ -88,17 +132,18 @@ export function Dock() {
 
 interface DockIconProps {
   item: DockItem
+  isRunning: boolean
   hoveredId: string | null
   bouncingId: string | null
   onHover: (id: string | null) => void
-  onClick: (id: string) => void
+  onClick: (item: DockItem) => void
 }
 
-function DockIcon({ item, hoveredId, bouncingId, onHover, onClick }: DockIconProps) {
+function DockIcon({ item, isRunning, hoveredId, bouncingId, onHover, onClick }: DockIconProps) {
   const isHovered = hoveredId === item.id
   const isBouncing = bouncingId === item.id
 
-  // Fish-eye scale: hovered icon is biggest, neighbors are slightly larger
+  // Fish-eye scale: hovered icon is biggest
   const getScale = () => {
     if (!hoveredId) return 1
     if (isHovered) return 1.45
@@ -141,13 +186,13 @@ function DockIcon({ item, hoveredId, bouncingId, onHover, onClick }: DockIconPro
           width: 'var(--dock-icon-size)',
           height: 'var(--dock-icon-size)',
         }}
-        onClick={() => onClick(item.id)}
+        onClick={() => onClick(item)}
       >
         <span className="text-[26px] select-none">{item.icon}</span>
       </div>
 
       {/* Running indicator */}
-      {item.isRunning && (
+      {isRunning && (
         <div
           className="w-1 h-1 rounded-full bg-white/80 mt-0.5"
           data-testid={`dock-running-${item.id}`}
