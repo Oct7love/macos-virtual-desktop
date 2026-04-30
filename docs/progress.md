@@ -1,7 +1,7 @@
 # 项目进度 (Progress)
 
-> **文档版本**: v1.1.0
-> **最后更新**: 2026-04-29
+> **文档版本**: v1.3.0
+> **最后更新**: 2026-04-30
 > **维护者**: PM Agent
 > **关联文档**: claude.md#八、implementation_plan.md
 
@@ -11,8 +11,8 @@
 
 | 维度 | 状态 |
 |------|------|
-| **当前版本** | v0.2.0（项目骨架已初始化） |
-| **当前阶段** | Phase 1 — 项目骨架与虚拟桌面基础（进行中） |
+| **当前版本** | v0.3.0（Window Manager 已实现） |
+| **当前阶段** | Phase 2 — 虚拟窗口管理器 / Dock / Finder（进行中） |
 | **整体进度** | 🟡 进行中 |
 | **当前阻塞** | 无 |
 
@@ -23,8 +23,8 @@
 | Phase | 名称 | 状态 | 开始时间 | 预计完成 | 实际完成 |
 |-------|------|------|---------|---------|---------|
 | Phase 0 | 文档与项目初始化 | 🟢 已完成 | 2026-04-29 | 2026-04-29 | 2026-04-29 |
-| Phase 1 | 项目骨架与虚拟桌面基础 | 🟡 进行中 | 2026-04-30 | 待评估 | - |
-| Phase 2 | 虚拟窗口管理器 / Dock / Finder | ⚪ 未开始 | - | 待评估 | - |
+| Phase 1 | 项目骨架与虚拟桌面基础 | 🟢 已完成 | 2026-04-30 | 2026-04-30 | 2026-04-30 |
+| Phase 2 | 虚拟窗口管理器 / Dock / Finder | 🟡 进行中 | 2026-04-30 | 待评估 | - |
 | Phase 3 | Minecraft 游戏集成 | ⚪ 未开始 | - | 待评估 | - |
 | Phase 4 | 系统 Polish / 动效 / 测试 | ⚪ 未开始 | - | 待评估 | - |
 
@@ -156,13 +156,54 @@
 - **遗留问题**: 无
 - **下一步**: feat/window-manager（虚拟窗口管理器，Phase 2）
 
+### ✅ TASK-006: Phase 2 虚拟 Window Manager 第一版
+
+- **状态**: 🟢 已完成（待用户确认合并）
+- **执行 Agent**: Frontend Agent
+- **Worktree / 分支**: ../macos-feat-window-manager / feat/window-manager
+- **开始时间**: 2026-04-30 01:30
+- **实际完成**: 2026-04-30 01:45
+- **合并 commit**: 待用户确认
+- **关联文档**: implementation_plan.md#Phase 2、frontend_guideline.md#四、prd.md#5.2
+- **完成内容**:
+  - **useWindowStore.ts**：Zustand store，窗口全生命周期管理（create/remove/focus/move/resize/minimize/maximize/restore/getWindowsByApp/isAppRunning），z-index 栈管理，默认最小尺寸 400×300
+  - **Window.tsx**：单窗口组件，标题栏 38px（渐变激活/灰色非激活），内容区域，8 方向 resize handles（6px 透明拖拽区）
+  - **WindowButtons.tsx**：红黄绿交通灯按钮（12px 圆形，#FF5F57/#FEBC2E/#28C840，非激活灰色 #D5D5D5，悬浮显示 × − ↗）
+  - **WindowManager.tsx**：渲染所有非最小化窗口，占位内容（emoji + app 名）
+  - **useWindowDrag.ts**：标题栏拖拽 hook，menubar 约束（≥25px from top）
+  - **useWindowResize.ts**：边缘/角落 resize hook，最小尺寸强制执行
+  - **Dock 集成**：点击启动 App → createWindow，运行指示器从 store 派生，再次点击最小化/恢复
+  - **App.tsx**：WindowManager 集成为 Layer 1（Desktop → Windows → MenuBar → Dock）
+  - **CSS 动画**：windowOpen（scale 0.95→1, opacity 0→1, 200ms）、windowClose（反向, 150ms）
+  - **测试**：52/52 通过（13 store + 5 buttons + 8 window + 6 manager + 15 shell + 5 registry）
+- **验证结果**:
+  - ✅ `pnpm build` 通过
+  - ✅ `pnpm test` 52/52 通过
+  - ✅ `pnpm lint` 通过（0 errors）
+  - ✅ 分支已推送到 GitHub (feat/window-manager)
+  - ⏳ 待用户确认合并到 main
+- **修改文件（11 个）**:
+  - 新增：`src/system/window-manager/useWindowStore.ts` — Zustand 窗口状态管理
+  - 新增：`src/system/window-manager/Window.tsx` — 窗口组件
+  - 新增：`src/system/window-manager/WindowButtons.tsx` — 红黄绿按钮
+  - 新增：`src/system/window-manager/WindowManager.tsx` — 窗口管理器渲染层
+  - 新增：`src/system/window-manager/useWindowDrag.ts` — 拖拽 hook
+  - 新增：`src/system/window-manager/useWindowResize.ts` — 缩放 hook
+  - 新增：`src/system/window-manager/window-manager.test.tsx` — 测试（32 个）
+  - 修改：`src/App.tsx` — 集成 WindowManager
+  - 修改：`src/index.css` — windowOpen/windowClose 动画
+  - 修改：`src/system/dock/Dock.tsx` — 接入 useWindowStore
+  - 修改：`src/system/shell.test.tsx` — 更新 Dock 测试
+- **遗留问题**: 无
+- **下一步**: 用户确认合并后，继续 Phase 2 其余任务（Finder、系统 App）
+
 ---
 
 ## 四、未完成事项
 
 | 任务 | 状态 | 优先级 | 说明 |
 |------|------|--------|------|
-| 虚拟窗口管理器开发 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
+| 虚拟窗口管理器开发 | 🟢 已完成 | 🔴 高 | Phase 2 核心交付物（待合并） |
 | Finder 虚拟文件浏览 | ⚪ 未开始 | 🔴 高 | Phase 2 核心交付物 |
 | 系统 App（计算器/备忘录/终端） | ⚪ 未开始 | 🟠 中 | Phase 2 |
 | Minecraft App 集成 | ⚪ 未开始 | 🟠 中 | Phase 3 |
@@ -216,7 +257,7 @@
 | docs/backend_structure.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
 | docs/tech_stack.md | v1.2.0 | ✅ 完成 | 2026-04-30 |
 | docs/implementation_plan.md | v1.1.0 | ✅ 完成 | 2026-04-29 |
-| docs/progress.md | v1.2.0 | ✅ 完成 | 2026-04-30 |
+| docs/progress.md | v1.3.0 | ✅ 完成 | 2026-04-30 |
 | README.md | v1.0.0 | ✅ 完成 | 2026-04-29 |
 
 ---
@@ -243,9 +284,10 @@
 |------|------|
 | Git 仓库 | ✅ 已初始化，已接入 GitHub |
 | 远程仓库 | https://github.com/Oct7love/macos-virtual-desktop |
-| 源代码 | ✅ Vite + React + TS 骨架（22 个文件） |
-| 测试 | ✅ AppRegistry 测试（5/5 通过） |
+| 源代码 | ✅ Vite + React + TS + Window Manager（33+ 个文件） |
+| 测试 | ✅ 52/52 通过（AppRegistry 5 + Shell 15 + Window Manager 32） |
 | Build | ✅ tsc + vite build 通过 |
+| Lint | ✅ eslint 通过（0 errors） |
 | CI/CD | ⚪ 未配置 |
 | package.json | ✅ 已创建 |
 
@@ -255,15 +297,23 @@
 
 ```
 主仓库: /Users/mac/Desktop/Code/Claude code vibe coding/macos
-  └── main (已合并 feat/project-setup)
+  └── main (已合并 feat/project-setup, feat/shell-layout)
 
 Worktree:
   /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-project-setup
-    └── feat/project-setup (已推送，可删除)
+    └── feat/project-setup (已推送，已合并，可删除)
+
+  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-shell-layout
+    └── feat/shell-layout (已推送，已合并，可删除)
+
+  /Users/mac/Desktop/Code/Claude code vibe coding/macos-feat-window-manager
+    └── feat/window-manager (已推送，待用户确认合并)
 
 远程分支:
   origin/main
   origin/feat/project-setup
+  origin/feat/shell-layout
+  origin/feat/window-manager
 ```
 
 ---
@@ -278,35 +328,28 @@ Worktree:
 | 2026-04-29 | Claude | 产品定位更新 + 版权约束 + README | 8 个文档更新 + README 创建 | 🟢 完成 |
 | 2026-04-30 | Claude | GitHub 接入 + 项目骨架初始化 | Git + Vite + 22 文件 | 🟢 完成 |
 | 2026-04-30 | Frontend Agent | Phase 1 Shell Layout | 7 文件修改/新增 | 🟢 已合并 (9f0428e) |
+| 2026-04-30 | Frontend Agent | Phase 2 Window Manager | 11 文件新增/修改，52 测试通过 | 🟢 已完成 (4b6c280) |
 
 ---
 
 ## 十、下一步建议
 
-### 10.1 进入 Phase 1 前的必要步骤
+### 10.1 Phase 2 剩余任务
 
-1. **确认技术选型**：至少确认 TS-1（渲染引擎）和 TS-7（路由库）
-2. **确认产品问题**：至少确认 Q-5（文件系统方案）和 QB-2（文件系统持久化）
-3. **初始化 Git 仓库**：`git init` + `.gitignore` + 首次提交所有文档
-4. **创建 README.md**
+1. **确认是否合并** feat/window-manager 到 main
+2. **Finder 虚拟文件浏览**：`feat/finder` — 侧边栏 + 工具栏 + 路径栏 + 图标/列表视图
+3. **虚拟文件系统**：`feat/virtual-fs` — 内存文件系统，预设目录结构
+4. **系统 App**：计算器、备忘录、终端
 
-### 10.2 Phase 1 第一个任务建议
-
-```
-建议第一个 worktree / branch: feat/project-setup
-建议第一个执行 Agent: Architect Agent
-建议任务: 初始化 Vite + React + TypeScript 项目，配置 Tailwind CSS、ESLint、Prettier、Vitest
-```
-
-### 10.3 Phase 1 建议任务顺序
+### 10.2 建议任务顺序
 
 ```
-1. feat/project-setup       → 项目初始化（Architect Agent）
-2. feat/zustand-stores      → Zustand store 骨架设计（Architect Agent）
-3. feat/virtual-fs          → 虚拟文件系统（System Agent）
-4. feat/desktop-wallpaper   → 壁纸组件（Frontend Agent）
-5. feat/menu-bar            → 菜单栏组件（Frontend Agent）
-6. feat/desktop-icons       → 桌面图标组件（Frontend Agent）
+1. 合并 feat/window-manager → main（需用户确认）
+2. feat/virtual-fs          → 虚拟文件系统（System Agent）
+3. feat/finder              → Finder 文件浏览（Frontend Agent）
+4. feat/calculator          → 计算器 App（Frontend Agent）
+5. feat/notes               → 备忘录 App（Frontend Agent）
+6. feat/terminal            → 终端 App（Frontend Agent）
 ```
 
 ---
