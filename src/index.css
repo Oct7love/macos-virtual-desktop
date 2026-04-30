@@ -12,18 +12,20 @@
   --bg-desktop: #1a1a2e;
   --bg-window: #FFFFFF;
   --bg-sidebar: #F5F5F7;
-  --bg-menubar: rgba(255, 255, 255, 0.8);
-  --bg-dock: rgba(255, 255, 255, 0.2);
+  --bg-menubar: rgba(255, 255, 255, 0.78);
+  --bg-dock: rgba(255, 255, 255, 0.18);
   --bg-backdrop: rgba(255, 255, 255, 0.72);
+  --bg-icon-hover: rgba(255, 255, 255, 0.12);
 
   /* Text */
   --text-primary: #1D1D1F;
   --text-secondary: #86868B;
   --text-white: #FFFFFF;
+  --text-menu: rgba(0, 0, 0, 0.85);
 
   /* Borders */
   --border-color: #D2D2D7;
-  --border-light: rgba(0, 0, 0, 0.1);
+  --border-light: rgba(0, 0, 0, 0.08);
 
   /* Window Buttons */
   --btn-close: #FF5F57;
@@ -33,7 +35,8 @@
 
   /* Shadows */
   --shadow-window: 0 22px 70px 4px rgba(0, 0, 0, 0.2);
-  --shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-menu: 0 2px 10px rgba(0, 0, 0, 0.12);
+  --shadow-dock: 0 0 20px rgba(0, 0, 0, 0.25);
 
   /* Blur */
   --blur-glass: blur(20px) saturate(180%);
@@ -43,7 +46,9 @@
 
   /* Sizing */
   --menubar-height: 25px;
-  --dock-height: 68px;
+  --dock-height: 62px;
+  --dock-icon-size: 44px;
+  --dock-icon-size-hover: 64px;
   --window-titlebar-height: 38px;
 }
 
@@ -69,4 +74,42 @@ body {
   background: var(--bg-desktop);
   color: var(--text-primary);
   user-select: none;
+}
+
+/* === Shell Layout === */
+.shell-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dockBounce {
+  0%, 100% { transform: translateY(0); }
+  25%      { transform: translateY(-12px); }
+  50%      { transform: translateY(0); }
+  75%      { transform: translateY(-6px); }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-dock-bounce {
+  animation: dockBounce 0.6s ease-in-out;
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 3s ease-in-out infinite;
 }
